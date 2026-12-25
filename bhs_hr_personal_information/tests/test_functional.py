@@ -65,6 +65,19 @@ class TestForms(PersonalInfoCommon):
             self.assertEqual(len(nodes), 1, name)
             self.assertEqual(nodes[0].get('invisible'), '1', f"{name} stays hidden on the employee form")
 
+    def test_hidden_address_takes_no_cell(self):
+        """The block of the permanent address is hidden with its fields: an empty visible block shifts the labels of
+        the group. The module group is beside "Emergency Contact", not in it (its labels would vanish)."""
+        for model, view, user in (('hr.employee', EMPLOYEE_FORM, self.hr_officer),
+                                  ('res.users', PREFERENCES_FORM, self.emp_user),
+                                  ('res.users', PREFERENCES_FORM, self.hr_officer)):
+            with self.subTest(model=model, user=user.login):
+                arch = self._arch(model, view, user)
+                block = arch.xpath("//field[@name='private_permanent_street']/..")[0]
+                self.assertEqual(block.get('invisible'), '1')
+                emergency = arch.xpath("//field[@name='emergency_phone']/..")[0]
+                self.assertFalse(emergency.xpath('.//group'))
+
     def test_employee_fills_own_preferences(self):
         me = self.emp_user.with_user(self.emp_user)
         with Form(me, view=PREFERENCES_FORM) as form:

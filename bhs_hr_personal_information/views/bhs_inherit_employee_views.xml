@@ -8,7 +8,8 @@
             <xpath expr="//field[@name='identification_id']" position="after">
                 <field name="cccd_issue_date"/>
                 <field name="cccd_issue_place"/>
-                <div class="o_address_format">
+                <!-- hidden as a whole: an empty visible block would still take a cell of the group -->
+                <div class="o_address_format" invisible="1">
                     <field name="private_permanent_street"
                            placeholder="Street..."
                            class="o_address_street" invisible="1"/>

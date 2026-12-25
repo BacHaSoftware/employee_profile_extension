@@ -1,6 +1,6 @@
 {
     "name": "Employee Profile Extension",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "author": "Bac Ha Software",
     "depends": ["hr"],
     'summary': 'Centralize employee personal information management and enable employees to self-service profile updates through the My Profile portal.',

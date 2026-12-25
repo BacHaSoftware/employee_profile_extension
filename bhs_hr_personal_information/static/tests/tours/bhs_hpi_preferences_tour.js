@@ -47,6 +47,18 @@ registry.category("web_tour.tours").add("bhs_hpi_preferences_tour", {
             trigger: field("birthday"),
             run: "edit 05/20/1990",
         },
+        ...[["Birthday", "Private Email"], ["Contact Phone", "Contact Name"]].map(([label, reference]) => ({
+            content: `Label ${label} is aligned with ${reference}`,
+            trigger: `.modal .tab-pane.active .o_form_label:contains("${label}")`,
+            run() {
+                const labels = [...this.anchor.closest(".tab-pane").querySelectorAll(".o_form_label")];
+                const other = labels.find((el) => el.textContent.trim() === reference);
+                const left = (el) => Math.round(el.getBoundingClientRect().left);
+                if (!other || left(other) !== left(this.anchor)) {
+                    throw new Error(`Label ${label} is shifted out of its column`);
+                }
+            },
+        })),
         {
             content: "Save the preferences",
             trigger: '.modal button[name="preference_save"]',
