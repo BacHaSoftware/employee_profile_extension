@@ -12,7 +12,7 @@ class BHSHrVersion(models.Model):
 class BHSHrEmployee(models.Model):
     _inherit = 'hr.employee'
 
-    # Odoo 20: the Citizen ID number is the core field hr.version.identification_id, filled by migrations/20.0.1.0.0
+    # The Citizen ID number is the core field hr.version.identification_id
     private_permanent_street = fields.Char(string="Private Permanent Street", groups="hr.group_hr_user", tracking=True)
     private_permanent_street2 = fields.Char(string="Private Permanent Street2", groups="hr.group_hr_user", tracking=True)
     private_permanent_city = fields.Char(string="Private Permanent City", groups="hr.group_hr_user", tracking=True)
